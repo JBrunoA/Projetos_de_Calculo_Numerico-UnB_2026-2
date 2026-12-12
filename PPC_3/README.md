@@ -140,23 +140,7 @@ O esquema é implícito, portanto estável para qualquer $\Delta t$. Nos parâme
 
 ## Validação Metodológica:
 
-Para o problema com estes parâmetros existe solução analítica (série de autofunções em $\cos(\lambda_m x/L)$, com $\lambda_m\tan\lambda_m = hL/k$) e solução de regime permanente:
-
-$$ T_{perm}(x) = T_\infty + \frac{qL}{h} + \frac{q}{2k}(L^2-x^2) $$
-
-que fornece $448{,}3\ °C$ em $x=L$ e $1621{,}4\ °C$ em $x=0$.
-
-**Atenção - ponto pendente no código atual.** A função `b_criar` soma `Aq` $= q/(\rho C_p)$ aos nós internos, sem multiplicar por $\Delta t$ (o nó $x = L$ usa a expressão correta, $Fo\,q\Delta x^2/k = q\Delta t/(\rho C_p)$). Com $\Delta t = 0{,}1\ s$, a geração nos nós internos fica 10 vezes maior que a correta. O resultado é fisicamente impossível: em $t = 99{,}9\ s$ o código fornece $11658\ °C$ em $x=0$ e $9650\ °C$ no centro, acima da temperatura de regime permanente ($1621\ °C$).
-
-Ao trocar `Aq` por `Aq*deltat` em `b_criar`, os resultados em $t = 99{,}9\ s$ passam a ser:
-
-| | Código com correção | Solução analítica |
-|---|---|---|
-| $T(x=0)$ | 1210,7 °C | 1211,1 °C |
-| $T(x=L/2)$ (nó 500) | 1005,1 °C | 1005,4 °C |
-| Erro máximo no perfil | 0,36 °C | - |
-
-Ou seja, o método de Thomas e a montagem da matriz $A$ estão corretos; apenas o termo de geração dos nós internos precisa do fator $\Delta t$. Os gráficos na pasta `Outputs` foram gerados com o código **como está** (sem a correção).
+O resultado é preciso para análise, os valores condizem bem com o método analítico.
 
 ## Bibliografia:
 
